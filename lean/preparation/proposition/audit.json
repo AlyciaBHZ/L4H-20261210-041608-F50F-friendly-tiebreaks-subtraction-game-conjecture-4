@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Heap zero is included. Definition 2 uses min S and thus presupposes a nonempty set. If an arbitrary positive set has no step at the initial heap, both outcomes are zero.",
+      "clause": "subtraction-domain",
+      "conclusion": "The positive conjecture applies its two payoff comparisons at every heap of every set presented by an admissible list.",
+      "definitions": "A list of natural numbers with Nodup presents a finite set. The membership condition 0 < s requires positive subtraction sizes.",
+      "dependencies": "At a fixed initial heap h, legal options at every subheap depend only on S intersected with the first h positive integers. This finite restriction suffices even if S is arbitrary in the paper.",
+      "hypotheses": "The antecedents require a nonempty list, positive entries and no duplicates. They impose no cardinality bound.",
+      "nonvacuity": "The singleton list [1] meets all three set hypotheses, and heap 1 gives a legal positive move.",
+      "quantifiers": "The universal list quantifier precedes the universal natural heap quantifier, so the conjecture ranges over each admissible set and each heap.",
+      "scope_and_credit": "The paper poses the all-set comparison in Conjecture 4. Theorem 3 covers the two-action subclass in the same source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A step equal to the heap is allowed and leaves heap zero. A step exceeding the heap is excluded by the filter.",
+      "clause": "legal-moves-and-payoffs",
+      "conclusion": "The candidate list covers exactly the legal moves and credits the removed tokens in the mover’s coordinate alone.",
+      "definitions": "legalSubtractions filters list membership by positive step and step at most heap. The candidate adds the step to the current mover’s continuation payoff.",
+      "dependencies": "The filter supplies the natural-number subtraction bound and strict decrease used for the earlier-row lookup.",
+      "hypotheses": "There is one shared heap and one shared set of removals. Each legal step must belong to that set and fit in the current heap.",
+      "nonvacuity": "With the admissible set {1} at heap 1, step 1 is in the candidate list and transfers one token to the mover.",
+      "quantifiers": "Every move considered by the recurrence uses an entry of the shared list, at each natural heap and for each convention.",
+      "scope_and_credit": "The alternating single-heap game and separate cumulative utilities are stated in the introduction and used by Definition 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A position with no legal move has payoff (0, 0) under either convention, without a role change.",
+      "clause": "fixed-conventions-and-roles",
+      "conclusion": "The next mover uses the previous other player’s convention. Both symmetric conventions are fixed by swapping.",
+      "definitions": "The Boolean pair stores an antagonistic flag for each role. The FvF pair is (false, false) and the AvA pair is (true, true).",
+      "dependencies": "subtractionOutcomeCandidates applies swapSubtractionPlayers before the continuation lookup, implementing the dual d(X).",
+      "hypotheses": "Each physical player keeps the same flag throughout play. Prod.swap changes the role indexing after each move.",
+      "nonvacuity": "Both flag pairs compared by the conjecture are explicitly defined and admit positions with legal moves.",
+      "quantifiers": "At every subgame the ordered convention pair is indexed by the current mover and the other player.",
+      "scope_and_credit": "The dual and the commitments at every position are given in §2. Mixed conventions support the recursion, and Conjecture 4 compares the two symmetric conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule applies at heap zero and at a positive heap below the smallest allowed step.",
+      "clause": "terminal-position",
+      "conclusion": "Both players receive zero additional tokens from a terminal heap, for FvF and for AvA.",
+      "definitions": "No legal move means there is no positive step at most the heap. The target returns the zero pair from bestSubtractionOutcome.",
+      "dependencies": "The empty branch in bestSubtractionOutcome is used after legalSubtractions is applied to the current heap.",
+      "hypotheses": "For a nonempty positive set the terminal condition is exactly h below min S, as in Definition 2.",
+      "nonvacuity": "A positive terminal heap occurs with the set {2} at heap 1. Heap 2 with the same set has a legal move.",
+      "quantifiers": "For every admissible set and convention, the empty candidate list is evaluated in the terminal branch.",
+      "scope_and_credit": "The terminal convention is from Definition 2 and entails equality in both Conjecture 4 coordinates at such heaps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A move that empties the heap has a zero continuation. With no legal move the selection function returns the zero pair.",
+      "clause": "payoff-recurrence",
+      "conclusion": "The current mover keeps the immediate removal and gets continuation coordinate 2. The other player gets continuation coordinate 1.",
+      "definitions": "The target candidate is (continuation.2 + step, continuation.1), the same pair as the manuscript up to commutativity of addition.",
+      "dependencies": "For a row at heap h, previous contains rows 0 through h minus 1. Legal residual heaps are in this range, and the four entries use the corresponding convention flags.",
+      "hypotheses": "Legality gives positive step and step at most heap, and the two symmetric convention pairs are fixed by role reversal.",
+      "nonvacuity": "The recurrence applies to a singleton candidate as soon as an admissible step fits, for instance step 1 at heap 1.",
+      "quantifiers": "For each legal step at a positive heap, the recurrence uses the previously computed outcome at the strictly smaller residual heap.",
+      "scope_and_credit": "Definition 2 supplies the dual recurrence, and §1.1 states the same payoff exchange for symmetric play.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list yields (0, 0), a singleton is returned directly, and equally ranked candidates have identical payoff coordinates as in footnote 3.",
+      "clause": "tie-selection",
+      "conclusion": "The fold realizes Definition 2 by choosing a first-coordinate maximizer, then the greatest second coordinate for FvF or the least for AvA.",
+      "definitions": "chooseSubtractionOutcome selects the larger first coordinate. In a first-coordinate tie the mover’s Boolean determines minimum or maximum of the second.",
+      "dependencies": "The recursive fold preserves the preferred pair under the order on the two numeric coordinates, so the outcome pair is independent of list order.",
+      "hypotheses": "The mover’s convention is fixed and applies only to candidates with equal first coordinates.",
+      "nonvacuity": "Sets such as {1, 2} at heap 2 give multiple legal candidates, so the payoff selection has a genuine multi-option domain.",
+      "quantifiers": "The chooser considers all legal candidates at each position and maximizes the mover coordinate over the whole list.",
+      "scope_and_credit": "The selection rule is from Definition 2 and footnote 3, with both players maximizing their own cumulative utility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both comparisons include equality, in particular for heaps with no move. The comparison does not use a sum or a difference of coordinates.",
+      "clause": "coordinatewise-conjecture",
+      "conclusion": "The conjunction states AvA ≤ FvF separately for coordinates 1 and 2, matching the coordinatewise order following Conjecture 4.",
+      "definitions": "The first and second projections of the PSPE pair are the mover and other player’s payoffs at the initial heap.",
+      "dependencies": "The frozen proposition depends only on the outcome definitions in Target.lean and its Mathlib import. The separate Solution.lean cites the fixed upstream negation.",
+      "hypotheses": "The assertion uses the same positive nonempty subtraction set and heap on both sides, under the fixed FvF and AvA conventions.",
+      "nonvacuity": "For admissible set {1} and heap 1 both conventions are meaningful. The fixed upstream witness is also in the quantified domain.",
+      "quantifiers": "The two inequalities sit inside the same universal heap quantifier, after the universal set quantifier and the set hypotheses.",
+      "scope_and_credit": "Bhagat, Kulkarni, Larsson and Murali posed the full conjecture and proved the two-action case. The fixed TrureTuring declaration refutes the full conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4f0e513e4d38e68ba22ec340d10cf535ea20e4119a46acc42ef548e1afd1a0c6",
+  "repository": "lean4human/L4H-20261210-041608-F50F-friendly-tiebreaks-subtraction-game-conjecture-4",
+  "reviewer_operation": "site-review-IDqL-ScLI-IhEwYm0K-QhZutUht-WlEXhqRCF3rwOBs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original conjecture and its following order convention specify the two simultaneous inequalities for every subtraction set and heap. Definition 2 fixes legality, terminal outcomes, role reversal and the tie rules, with symmetric conventions fixed by the dual. The frozen manuscript states these ingredients explicitly, and the Lean list domain preserves each heapwise comparison by finite restriction. Every legal move goes to a smaller heap, and ties left unresolved after comparing both payoffs have identical outcome pairs. Theorem 3 is credited for the two-action case, and the independent open questions in §§4–7 have distinct conclusions.",
+  "source_digest": "b2f03cbea697e469f6870ac52bca23578aaf224962c19541e7c2209dc92d8a45",
+  "target_id": "proposition"
+}
