@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S$ be a finite nonempty set of positive integers and let $h\\ge 0$ be an integer.",
+      "id": "subtraction-domain",
+      "lean_fragment": "  ∀ (subtractions : List Nat), subtractions ≠ [] → (∀ s ∈ subtractions, 0 < s) →\n    subtractions.Nodup → ∀ heap : Nat,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two players take turns removing $s\\in S$ tokens from a single heap, with $s$ at most the current heap size. Each player keeps the tokens they remove.",
+      "id": "legal-moves-and-payoffs",
+      "lean_fragment": "private def legalSubtractions (subtractions : List Nat) (heap : Nat) : List Nat :=\n  subtractions.filter fun step => decide (0 < step ∧ step ≤ heap)\n\nprivate def subtractionOutcomeCandidates (subtractions : List Nat) (heap : Nat) (convention : SubtractionConvention)\n    (previous : Nat → SubtractionConvention → Nat × Nat) : List (Nat × Nat) :=\n  (legalSubtractions subtractions heap).map fun step =>\n    let continuation := previous (heap - step) (swapSubtractionPlayers convention)\n    (continuation.2 + step, continuation.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both players use the same subtraction set and commit to their tie-breaking conventions at every subgame. The coordinates refer to the mover and the other player in each subgame.",
+      "id": "fixed-conventions-and-roles",
+      "lean_fragment": "/-- The mover comes first. Each Boolean is true for antagonistic tie-breaking. -/\nabbrev SubtractionConvention := Bool × Bool\n\ndef subtractionFvF : SubtractionConvention := (false, false)\ndef subtractionAvF : SubtractionConvention := (true, false)\ndef subtractionFvA : SubtractionConvention := (false, true)\ndef subtractionAvA : SubtractionConvention := (true, true)\n\n/-- Role reversal at every move. -/\ndef swapSubtractionPlayers (convention : SubtractionConvention) : SubtractionConvention := Prod.swap convention",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When there is no legal move, set both payoffs to zero.",
+      "id": "terminal-position",
+      "lean_fragment": "/-- Select the preferred payoff pair, or return zero when there is no legal move. -/\nprivate def bestSubtractionOutcome (convention : SubtractionConvention) : List (Nat × Nat) → Nat × Nat\n  | [] => (0, 0)\n  | first :: rest => if rest.isEmpty then first else chooseSubtractionOutcome convention first (bestSubtractionOutcome convention rest)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Otherwise, a move $s$ gives the candidate pair\n$$\n\\bigl(s+o_X^2(h-s),\\ o_X^1(h-s)\\bigr).\n$$",
+      "id": "payoff-recurrence",
+      "lean_fragment": "private def subtractionOutcomeCandidates (subtractions : List Nat) (heap : Nat) (convention : SubtractionConvention)\n    (previous : Nat → SubtractionConvention → Nat × Nat) : List (Nat × Nat) :=\n  (legalSubtractions subtractions heap).map fun step =>\n    let continuation := previous (heap - step) (swapSubtractionPlayers convention)\n    (continuation.2 + step, continuation.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Select a candidate with maximum first coordinate. Among such candidates, maximize the second coordinate for friendly tie-breaking ($X=\\mathrm{FvF}$) and minimize it for antagonistic tie-breaking ($X=\\mathrm{AvA}$).",
+      "id": "tie-selection",
+      "lean_fragment": "/-- Maximize the mover’s payoff and use the opponent’s payoff to resolve ties. -/\nprivate def chooseSubtractionOutcome (convention : SubtractionConvention) (left right : Nat × Nat) : Nat × Nat :=\n  if left.1 > right.1 then left\n  else if left.1 < right.1 then right\n  else if convention.1 then\n    if left.2 ≤ right.2 then left else right\n  else if right.2 ≤ left.2 then left else right\n\n/-- Select the preferred payoff pair, or return zero when there is no legal move. -/\nprivate def bestSubtractionOutcome (convention : SubtractionConvention) : List (Nat × Nat) → Nat × Nat\n  | [] => (0, 0)\n  | first :: rest => if rest.isEmpty then first else chooseSubtractionOutcome convention first (bestSubtractionOutcome convention rest)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 4 asserts that for every such $S$ and every $h\\ge 0$,\n$$\no_{\\mathrm{AvA}}^i(h)\\le o_{\\mathrm{FvF}}^i(h)\n\\qquad (i=1,2).\n$$",
+      "id": "coordinatewise-conjecture",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (subtractions : List Nat), subtractions ≠ [] → (∀ s ∈ subtractions, 0 < s) →\n    subtractions.Nodup → ∀ heap : Nat,\n      (subtractionOutcome subtractions subtractionAvA heap).1 ≤ (subtractionOutcome subtractions subtractionFvF heap).1 ∧\n      (subtractionOutcome subtractions subtractionAvA heap).2 ≤ (subtractionOutcome subtractions subtractionFvF heap).2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b345d6286155cee58be65db5f05707a0e58e343",
+  "reading": {
+    "en": {
+      "contribution": "The formal target fixes the recursive payoff pair and expresses the comparison as two weak inequalities for every admissible subtraction set and heap.",
+      "credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson and Divya Murali posed Conjecture 4 in arXiv:2510.24280v2 and proved the two-action case in Theorem 3. The cited TrureTuring declaration supplies the general refutation.",
+      "motivation": "A player can change the other player’s payoff by breaking a tie between moves that are equally good for the mover. Conjecture 4 asks whether both players benefit weakly, globally, when both use the friendly convention.",
+      "statement": "Let $S$ be a finite nonempty set of positive integers and let $h\\ge 0$ be an integer. Two players take turns removing $s\\in S$ tokens from a single heap, with $s$ at most the current heap size. Each player keeps the tokens they remove. Play stops when no move is legal. Each player maximizes their own total in pure subgame-perfect equilibrium, computed by backward induction.\n\nWrite $o_X^1(h)$ and $o_X^2(h)$ for the equilibrium payoffs of the first and second players under a common tie-breaking convention $X$. When there is no legal move, set both payoffs to zero. Otherwise, a move $s$ gives the candidate pair\n$$\n\\bigl(s+o_X^2(h-s),\\ o_X^1(h-s)\\bigr).\n$$\nSelect a candidate with maximum first coordinate. Among such candidates, maximize the second coordinate for friendly tie-breaking ($X=\\mathrm{FvF}$) and minimize it for antagonistic tie-breaking ($X=\\mathrm{AvA}$).\n\nConjecture 4 asserts that for every such $S$ and every $h\\ge 0$,\n$$\no_{\\mathrm{AvA}}^i(h)\\le o_{\\mathrm{FvF}}^i(h)\n\\qquad (i=1,2).\n$$",
+      "title": "Bhagat–Kulkarni–Larsson–Murali Conjecture 4 on friendly tie-breaking"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定按逆向归纳计算收益对的规则，对每个合格的减法集合及每个堆大小，逐坐标断言对抗规则的收益不超过友善规则。",
+      "credit": "Anjali Bhagat、Tanmay Kulkarni、Urban Larsson 与 Divya Murali 在 arXiv:2510.24280v2 提出猜想 4，并在定理 3 证明两动作情形。所引 TrureTuring 固定声明给出一般情形的否证。",
+      "motivation": "当前行动者对多个走法无差异时，其选择仍可改变对方的累计收益。猜想 4 询问双方都采用友善平局处理能否使两人的均衡收益均不降低。",
+      "statement": "设 $S$ 为非空的有限正整数集，$h\\ge 0$ 为整数。两名玩家从同一堆棋子中轮流取走 $s\\in S$ 枚棋子，且 $s$ 不超过当前堆大小。每名玩家保留自己取走的棋子。没有合法走法时，游戏结束。双方各自最大化自己的累计收益，通过逆向归纳计算纯策略子博弈精炼均衡。\n\n记 $o_X^1(h)$ 和 $o_X^2(h)$ 分别为双方都采用平局处理规则 $X$ 时先手和后手的均衡收益。没有合法走法时，两人的收益均为零。否则，走法 $s$ 对应候选收益对\n$$\n\\bigl(s+o_X^2(h-s),\\ o_X^1(h-s)\\bigr).\n$$\n从第一坐标最大的候选对中选择。友善规则（$X=\\mathrm{FvF}$）在这些候选对中最大化第二坐标，对抗规则（$X=\\mathrm{AvA}$）则最小化第二坐标。\n\n猜想 4 断言，对每个这样的 $S$ 以及每个 $h\\ge 0$，都有\n$$\no_{\\mathrm{AvA}}^i(h)\\le o_{\\mathrm{FvF}}^i(h)\n\\qquad (i=1,2).\n$$",
+      "title": "Bhagat、Kulkarni、Larsson 与 Murali 关于友善平局处理的猜想 4"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041608-F50F-friendly-tiebreaks-subtraction-game-conjecture-4",
+  "review_scope": {
+    "boundary_cases": "Heap zero and any positive heap below the least allowed step both give (0, 0). A legal removal equal to the heap leads to heap zero.",
+    "correspondence": {
+      "conclusion": "For each such set and heap, AvA is weakly below FvF for each of the two players separately, with coordinates in the order mover, then other player.",
+      "correspondence": "The target filters legal steps, reads the swapped convention at the residual heap, ranks candidates by the mover payoff and the tie convention, and asserts the two coordinate inequalities together.",
+      "definitions": "Use a shared positive subtraction set, single-heap alternating play, and pure subgame-perfect payoffs from fixed tie-breaking conventions. The continuation interchanges mover and other player.",
+      "hypotheses": "Lean uses a nonempty duplicate-free list of positive natural numbers and an arbitrary natural heap. The legal moves are exactly positive list entries at most that heap.",
+      "reviewer": "site-review-IDqL-ScLI-IhEwYm0K-QhZutUht-WlEXhqRCF3rwOBs",
+      "scope": "The target covers all subtraction sets through their legal finite restrictions at a fixed heap. It records the original conjecture in the positive direction and attributes the two-action theorem to its authors.",
+      "source_statement": "The full positive assertion is Conjecture 4 in §2, p. 5, read with the coordinatewise order immediately following it and Definition 2 on pp. 4–5."
+    },
+    "dependencies": "The target uses Mathlib.Data.List.Basic and its own payoff definitions. The separate disproof references the fixed TrureTuring result, with compilation assigned to problem-repository CI.",
+    "domains": "Heap sizes and payoffs are natural numbers. The same duplicate-free list represents the common allowed subtraction set for both players at all subheaps.",
+    "nonvacuity": "The set {1} with heap 1 satisfies all hypotheses and admits a legal move. The domain also contains the four-action set at heap 161 used by the cited refutation.",
+    "preparer": "site-publication-1b345d6286155cee58be65db5f05707a0e58e343",
+    "reviewer": "site-review-IDqL-ScLI-IhEwYm0K-QhZutUht-WlEXhqRCF3rwOBs",
+    "source_sha256": "b2f03cbea697e469f6870ac52bca23578aaf224962c19541e7c2209dc92d8a45",
+    "target_digest": "de62ebbd26edc7f04ed468eb3b6d687ae7c1af8c155f2e5cd155a8ab99592ae6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anjali Bhagat",
+      "Tanmay Kulkarni",
+      "Urban Larsson",
+      "Divya Murali"
+    ],
+    "locator": "§2, p. 5, Conjecture 4 and the coordinatewise order convention immediately below it. Definition 2 is on pp. 4–5.",
+    "path": "README.md",
+    "prior_credit": "Bhagat, Kulkarni, Larsson, and Murali posed Conjecture 4 and proved its two-action case in Theorem 3. TrureTuring refuted the general conjecture at the cited revision. For S = {4, 22, 35, 38} and h = 161, the friendly outcome is (84, 77) and the antagonistic outcome is (83, 78).",
+    "revision": "1b345d6286155cee58be65db5f05707a0e58e343",
+    "sha256": "b2f03cbea697e469f6870ac52bca23578aaf224962c19541e7c2209dc92d8a45"
+  },
+  "source_digest": "b2f03cbea697e469f6870ac52bca23578aaf224962c19541e7c2209dc92d8a45",
+  "sources": {
+    "README.md": {
+      "sha256": "b2f03cbea697e469f6870ac52bca23578aaf224962c19541e7c2209dc92d8a45"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Basic\n\n/-- The mover comes first. Each Boolean is true for antagonistic tie-breaking. -/\nabbrev SubtractionConvention := Bool × Bool\n\ndef subtractionFvF : SubtractionConvention := (false, false)\ndef subtractionAvF : SubtractionConvention := (true, false)\ndef subtractionFvA : SubtractionConvention := (false, true)\ndef subtractionAvA : SubtractionConvention := (true, true)\n\n/-- Role reversal at every move. -/\ndef swapSubtractionPlayers (convention : SubtractionConvention) : SubtractionConvention := Prod.swap convention\n\n/-- Maximize the mover’s payoff and use the opponent’s payoff to resolve ties. -/\nprivate def chooseSubtractionOutcome (convention : SubtractionConvention) (left right : Nat × Nat) : Nat × Nat :=\n  if left.1 > right.1 then left\n  else if left.1 < right.1 then right\n  else if convention.1 then\n    if left.2 ≤ right.2 then left else right\n  else if right.2 ≤ left.2 then left else right\n\n/-- Select the preferred payoff pair, or return zero when there is no legal move. -/\nprivate def bestSubtractionOutcome (convention : SubtractionConvention) : List (Nat × Nat) → Nat × Nat\n  | [] => (0, 0)\n  | first :: rest => if rest.isEmpty then first else chooseSubtractionOutcome convention first (bestSubtractionOutcome convention rest)\n\n/-- A table row stores the four payoff pairs for a single heap. -/\nprivate abbrev SubtractionOutcomeRow := ((Nat × Nat) × (Nat × Nat)) × ((Nat × Nat) × (Nat × Nat))\n\nprivate def zeroSubtractionOutcomeRow : SubtractionOutcomeRow := (((0, 0), (0, 0)), ((0, 0), (0, 0)))\n\nprivate def lookupSubtractionOutcomeRow : List SubtractionOutcomeRow → Nat → SubtractionOutcomeRow\n  | [], _ => zeroSubtractionOutcomeRow\n  | row :: _, 0 => row\n  | _ :: rest, heap + 1 => lookupSubtractionOutcomeRow rest heap\n\nprivate def readSubtractionOutcomeRow (row : SubtractionOutcomeRow) (convention : SubtractionConvention) : Nat × Nat :=\n  if convention.1 then (if convention.2 then row.2.2 else row.2.1)\n  else (if convention.2 then row.1.2 else row.1.1)\n\nprivate def readSubtractionOutcomeTable (table : List SubtractionOutcomeRow) (heap : Nat) (convention : SubtractionConvention) : Nat × Nat :=\n  readSubtractionOutcomeRow (lookupSubtractionOutcomeRow table heap) convention\n\nprivate def legalSubtractions (subtractions : List Nat) (heap : Nat) : List Nat :=\n  subtractions.filter fun step => decide (0 < step ∧ step ≤ heap)\n\nprivate def subtractionOutcomeCandidates (subtractions : List Nat) (heap : Nat) (convention : SubtractionConvention)\n    (previous : Nat → SubtractionConvention → Nat × Nat) : List (Nat × Nat) :=\n  (legalSubtractions subtractions heap).map fun step =>\n    let continuation := previous (heap - step) (swapSubtractionPlayers convention)\n    (continuation.2 + step, continuation.1)\n\nprivate def nextSubtractionOutcomeRow (subtractions : List Nat) (heap : Nat) (table : List SubtractionOutcomeRow) : SubtractionOutcomeRow :=\n  let entry := fun convention =>\n    bestSubtractionOutcome convention (subtractionOutcomeCandidates subtractions heap convention (readSubtractionOutcomeTable table))\n  ((entry subtractionFvF, entry subtractionFvA), (entry subtractionAvF, entry subtractionAvA))\n\nprivate def tabulateSubtractionOutcomes (subtractions : List Nat) : Nat → List SubtractionOutcomeRow\n  | 0 => []\n  | heap + 1 => let previous := tabulateSubtractionOutcomes subtractions heap\n    previous ++ [nextSubtractionOutcomeRow subtractions heap previous]\n\n/-- The ordered PSPE payoffs for the mover and the other player. -/\ndef subtractionOutcome (subtractions : List Nat) (convention : SubtractionConvention) (heap : Nat) : Nat × Nat :=\n  readSubtractionOutcomeTable (tabulateSubtractionOutcomes subtractions (heap + 1)) heap convention\n\n/-- Bhagat–Kulkarni–Larsson–Murali Conjecture 4, arXiv:2510.24280v2, p. 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (subtractions : List Nat), subtractions ≠ [] → (∀ s ∈ subtractions, 0 < s) →\n    subtractions.Nodup → ∀ heap : Nat,\n      (subtractionOutcome subtractions subtractionAvA heap).1 ≤ (subtractionOutcome subtractions subtractionFvF heap).1 ∧\n      (subtractionOutcome subtractions subtractionAvA heap).2 ≤ (subtractionOutcome subtractions subtractionFvF heap).2\n",
+    "state": "preparing",
+    "target_digest": "de62ebbd26edc7f04ed468eb3b6d687ae7c1af8c155f2e5cd155a8ab99592ae6"
+  },
+  "target_id": "proposition"
+}
