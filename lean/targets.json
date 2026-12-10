@@ -24,6 +24,30 @@
           "value": "这个猜想询问双方都在自身收益相同时优先帮助对手，能否保证两人的累计收益都不降低。定理 3 证明了恰有两种取法时的比较结果。"
         }
       },
+      "review": {
+        "boundary_cases": "Heap zero and any positive heap below the least allowed step both give (0, 0). A legal removal equal to the heap leads to heap zero.",
+        "correspondence": {
+          "conclusion": "For each such set and heap, AvA is weakly below FvF for each of the two players separately, with coordinates in the order mover, then other player.",
+          "correspondence": "The target filters legal steps, reads the swapped convention at the residual heap, ranks candidates by the mover payoff and the tie convention, and asserts the two coordinate inequalities together.",
+          "definitions": "Use a shared positive subtraction set, single-heap alternating play, and pure subgame-perfect payoffs from fixed tie-breaking conventions. The continuation interchanges mover and other player.",
+          "hypotheses": "Lean uses a nonempty duplicate-free list of positive natural numbers and an arbitrary natural heap. The legal moves are exactly positive list entries at most that heap.",
+          "reviewer": "site-review-IDqL-ScLI-IhEwYm0K-QhZutUht-WlEXhqRCF3rwOBs",
+          "scope": "The target covers all subtraction sets through their legal finite restrictions at a fixed heap. It records the original conjecture in the positive direction and attributes the two-action theorem to its authors.",
+          "source_statement": "The full positive assertion is Conjecture 4 in §2, p. 5, read with the coordinatewise order immediately following it and Definition 2 on pp. 4–5."
+        },
+        "dependencies": "The target uses Mathlib.Data.List.Basic and its own payoff definitions. The separate disproof references the fixed TrureTuring result, with compilation assigned to problem-repository CI.",
+        "domains": "Heap sizes and payoffs are natural numbers. The same duplicate-free list represents the common allowed subtraction set for both players at all subheaps.",
+        "evidence": {
+          "audit_sha256": "f7d3f09480daf97f1482fd763461206ac19302a0e6a3775ddccc08a92c591a4d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4f0e513e4d38e68ba22ec340d10cf535ea20e4119a46acc42ef548e1afd1a0c6"
+        },
+        "nonvacuity": "The set {1} with heap 1 satisfies all hypotheses and admits a legal move. The domain also contains the four-action set at heap 161 used by the cited refutation.",
+        "preparer": "site-publication-1b345d6286155cee58be65db5f05707a0e58e343",
+        "reviewer": "site-review-IDqL-ScLI-IhEwYm0K-QhZutUht-WlEXhqRCF3rwOBs",
+        "source_sha256": "b2f03cbea697e469f6870ac52bca23578aaf224962c19541e7c2209dc92d8a45",
+        "target_digest": "de62ebbd26edc7f04ed468eb3b6d687ae7c1af8c155f2e5cd155a8ab99592ae6"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "1b345d6286155cee58be65db5f05707a0e58e343",
         "sha256": "b2f03cbea697e469f6870ac52bca23578aaf224962c19541e7c2209dc92d8a45"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "de62ebbd26edc7f04ed468eb3b6d687ae7c1af8c155f2e5cd155a8ab99592ae6"
     }
   }
