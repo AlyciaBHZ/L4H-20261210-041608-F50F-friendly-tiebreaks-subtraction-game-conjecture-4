@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041608-F50F-friendly-tiebreaks-subtraction-game-conjecture-4",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S$ be a finite nonempty set of positive integers and let $h\\ge 0$ be an integer. Two players take turns removing $s\\in S$ tokens from a single heap, with $s$ at most the current heap size. Each player keeps the tokens they remove. Play stops when no move is legal. Each player maximizes their own total in pure subgame-perfect equilibrium, computed by backward induction.\n\nWrite $o_X^1(h)$ and $o_X^2(h)$ for the equilibrium payoffs of the first and second players under a common tie-breaking convention $X$. When there is no legal move, set both payoffs to zero. Otherwise, a move $s$ gives the candidate pair\n$$\n\\bigl(s+o_X^2(h-s),\\ o_X^1(h-s)\\bigr).\n$$\nSelect a candidate with maximum first coordinate. Among such candidates, maximize the second coordinate for friendly tie-breaking ($X=\\mathrm{FvF}$) and minimize it for antagonistic tie-breaking ($X=\\mathrm{AvA}$).\n\nConjecture 4 asserts that for every such $S$ and every $h\\ge 0$,\n$$\no_{\\mathrm{AvA}}^i(h)\\le o_{\\mathrm{FvF}}^i(h)\n\\qquad (i=1,2).\n$$",
+          "title": "Bhagat–Kulkarni–Larsson–Murali Conjecture 4 on friendly tie-breaking",
+          "value": "The conjecture asks whether a local preference for helping the opponent weakly improves both players’ total payoffs when both adopt it. Theorem 3 establishes this comparison for two allowed subtraction sizes."
+        },
+        "zh": {
+          "statement": "设 $S$ 为非空的有限正整数集，$h\\ge 0$ 为整数。两名玩家从同一堆棋子中轮流取走 $s\\in S$ 枚棋子，且 $s$ 不超过当前堆大小。每名玩家保留自己取走的棋子。没有合法走法时，游戏结束。双方各自最大化自己的累计收益，通过逆向归纳计算纯策略子博弈精炼均衡。\n\n记 $o_X^1(h)$ 和 $o_X^2(h)$ 分别为双方都采用平局处理规则 $X$ 时先手和后手的均衡收益。没有合法走法时，两人的收益均为零。否则，走法 $s$ 对应候选收益对\n$$\n\\bigl(s+o_X^2(h-s),\\ o_X^1(h-s)\\bigr).\n$$\n从第一坐标最大的候选对中选择。友善规则（$X=\\mathrm{FvF}$）在这些候选对中最大化第二坐标，对抗规则（$X=\\mathrm{AvA}$）则最小化第二坐标。\n\n猜想 4 断言，对每个这样的 $S$ 以及每个 $h\\ge 0$，都有\n$$\no_{\\mathrm{AvA}}^i(h)\\le o_{\\mathrm{FvF}}^i(h)\n\\qquad (i=1,2).\n$$",
+          "title": "Bhagat、Kulkarni、Larsson 与 Murali 关于友善平局处理的猜想 4",
+          "value": "这个猜想询问双方都在自身收益相同时优先帮助对手，能否保证两人的累计收益都不降低。定理 3 证明了恰有两种取法时的比较结果。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "§2, p. 5, Conjecture 4 and the coordinatewise order convention immediately below it. Definition 2 is on pp. 4–5.",
+        "path": "README.md",
+        "prior_credit": "Bhagat, Kulkarni, Larsson, and Murali posed Conjecture 4 and proved its two-action case in Theorem 3. TrureTuring refuted the general conjecture at the cited revision. For S = {4, 22, 35, 38} and h = 161, the friendly outcome is (84, 77) and the antagonistic outcome is (83, 78).",
+        "revision": "1b345d6286155cee58be65db5f05707a0e58e343",
+        "sha256": "b2f03cbea697e469f6870ac52bca23578aaf224962c19541e7c2209dc92d8a45"
+      },
+      "state": "preparing",
+      "target_digest": "de62ebbd26edc7f04ed468eb3b6d687ae7c1af8c155f2e5cd155a8ab99592ae6"
+    }
+  }
 }
